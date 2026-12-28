@@ -1,0 +1,99 @@
+/* Styles propres aux features apogee et filling. */
+
+:root {
+  --fill-access-lo: #ece6e3;
+  --fill-access-hi: var(--accent);
+  --fill-outline: #d3c7c4;
+  --fill-mark: #5f5355;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fill-access-lo: #3a2f31;
+    --fill-outline: #4c3f41;
+    --fill-mark: #d8cccd;
+  }
+}
+
+/* --- Apogées ------------------------------------------------------------- */
+.ap-tab { display: flex; flex-direction: column; gap: 10px; }
+.ap-right { display: flex; justify-content: flex-end; }
+.ap-name { font-weight: 600; }
+.ap-small { font-size: .84rem; }
+.ap-pre { white-space: pre-line; }
+.ap-alt { font-style: italic; }
+.ap-window { font-size: 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.ap-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.ap-copy-years { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 4.6em; }
+.ap-habits { display: flex; flex-direction: column; gap: 4px; }
+.ap-habit { display: flex; align-items: baseline; gap: 12px; }
+.ap-habit-label { flex: 1; min-width: 0; }
+.ap-rule-btns { display: flex; gap: 6px; align-items: center; }
+.ap-rule-window { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: .9rem; }
+.ap-years-input { display: flex; align-items: center; gap: 6px; }
+.ap-years-input .input { flex: 1; min-width: 0; }
+
+/* --- Remplissage --------------------------------------------------------- */
+.fill-hero { padding: 0; background: var(--accent-soft); overflow: hidden; }
+.fill-hero .tile { border: 0; }
+.fill-title { font-weight: 600; font-size: .95rem; }
+.fill-strong { font-weight: 600; }
+.fill-hint { margin: -6px 0 6px; font-size: .82rem; }
+
+.fill-shelves { display: flex; flex-direction: column; gap: 6px; }
+.fill-shelf { display: flex; align-items: center; gap: 10px; }
+.fill-shelf-label { flex: 2; min-width: 0; font-size: .92rem; }
+.fill-shelf .input { flex: 3; min-width: 0; }
+
+.fill-segments { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.fill-segment { flex: 1; min-width: 0; border: 0; background: none; padding: 8px 6px; font-size: .85rem; cursor: pointer; color: var(--text); }
+.fill-segment + .fill-segment { border-left: 1px solid var(--line); }
+.fill-segment-on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+.fill-outside { flex-direction: row; align-items: center; gap: 12px; width: 100%; text-align: left; border: 0; cursor: pointer; color: var(--text); }
+.fill-outside .tile-body { display: flex; flex-direction: column; }
+.fill-outside-warn { background: color-mix(in srgb, var(--danger) 14%, var(--card)); }
+.fill-outside-icon { flex: none; display: flex; color: var(--muted); }
+.fill-outside-warn .fill-outside-icon { color: var(--danger); }
+
+.fill-picker { display: flex; flex-direction: column; gap: 6px; }
+.fill-picker-list { display: flex; flex-direction: column; }
+.fill-check { align-items: flex-start; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.fill-check input { margin-top: 2px; flex: none; }
+.fill-check-body { display: flex; flex-direction: column; min-width: 0; }
+.fill-check-sub { font-size: .8rem; }
+
+.fill-plan { display: flex; flex-direction: column; gap: 12px; }
+.fill-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .88rem; }
+.fill-legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.fill-steps { display: flex; flex-direction: column; }
+.fill-step { align-items: flex-start; min-height: 0; padding: 5px 0; font-size: .9rem; }
+.fill-step input { margin-top: 1px; flex: none; }
+.fill-step-done { text-decoration: line-through; color: var(--muted); }
+
+.fill-detail { display: flex; flex-direction: column; gap: 4px; background: var(--card-2, var(--bg)); border-radius: 10px; padding: 10px 12px; }
+.fill-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fill-detail-label { font-size: .8rem; font-weight: 600; color: var(--muted); margin-top: 6px; }
+.fill-detail-bottle { display: flex; align-items: flex-start; gap: 8px; }
+.fill-detail-body { flex: 1; min-width: 0; }
+
+/* --- Grille d'une cave --------------------------------------------------- */
+.cg-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+.cg { display: grid; gap: 3px; width: max-content; align-items: center; }
+.cg-corner { width: 24px; }
+.cg-head { display: grid; place-items: center; min-height: 22px; font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cg-head-btn { border: 0; background: none; padding: 0; cursor: pointer; }
+.cg-shelf { grid-column: 1 / -1; height: 2px; margin: 3px 0; background: var(--muted); border-radius: 1px; }
+.cg-hole { width: var(--cg-cell); height: var(--cg-cell); }
+.cg-cell {
+  position: relative; display: grid; place-items: center;
+  width: var(--cg-cell); height: var(--cg-cell); padding: 0;
+  border: 1px solid var(--fill-outline); border-radius: 6px; overflow: hidden;
+}
+button.cg-cell { cursor: pointer; }
+.cg-sel { border: 2.5px solid var(--text); }
+.cg-back::after {
+  content: ''; position: absolute; top: 2px; right: 2px;
+  width: 32%; height: 32%; background: var(--fill-mark);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.cg-dot { width: 45%; height: 45%; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25); }

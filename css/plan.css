@@ -1,0 +1,62 @@
+/* Styles propres à la feature plan (plans d'achat). */
+
+/* Liste des plans : tuile + bouton Supprimer (pas de bouton dans un bouton). */
+.plan-tile { padding: 0 4px 0 0; }
+.plan-tile-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 0 12px 14px; border: 0; background: none; text-align: left; cursor: pointer; }
+.plan-tile-main:active { background: var(--card-2); }
+
+/* Éditeur */
+.plan-line { margin: 0; font-size: .85rem; }
+.plan-total { display: flex; align-items: center; gap: 4px; }
+.plan-total-body { flex: 1; min-width: 0; }
+.plan-total-big { font-size: 1.45rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.icon-btn.plan-tonal { background: var(--accent-soft); color: var(--accent); }
+
+.plan-mix .card-head h2 { font-size: .95rem; }
+.plan-legend-btn { flex: none; }
+.plan-mix-bar { display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
+.plan-segbar { height: 14px; }
+.plan-segbar .seg { cursor: pointer; }
+.plan-legend { display: flex; flex-direction: column; }
+.plan-legend-row { display: flex; align-items: flex-start; gap: 8px; padding: 3px 0; font-size: .9rem; }
+.plan-legend-row .swatch { margin-top: 4px; }
+.plan-legend-label { flex: 1; min-width: 0; }
+.plan-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plan-legend-nums { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.plan-hint { margin: -4px 0 0; }
+.plan-rows { display: flex; flex-direction: column; gap: 8px; }
+.plan-region { padding: 8px 8px 8px 16px; gap: 4px; }
+.plan-region-head { display: flex; align-items: center; gap: 4px; }
+.plan-region-body { flex: 1; min-width: 0; }
+.plan-region-title { display: flex; align-items: center; gap: 6px; font-weight: 600; overflow-wrap: anywhere; }
+.plan-ratio { flex: none; font-variant-numeric: tabular-nums; }
+.plan-stepper { flex: none; display: flex; align-items: center; }
+.plan-value { width: 32px; text-align: center; font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.icon-btn.plan-step { min-width: 40px; height: 40px; font-size: 1.3rem; color: var(--accent); }
+.icon-btn.plan-step:disabled { color: var(--muted); opacity: .45; cursor: default; }
+.plan-link { border: 0; background: none; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font-size: inherit; }
+
+/* Répartition par couleur : deux colonnes. */
+.plan-colors { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 8px; }
+.plan-tone { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.plan-tone .swatch { width: 10px; height: 10px; }
+.plan-tone-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .9rem; }
+.plan-tone .icon-btn.plan-step { min-width: 34px; height: 34px; font-size: 1.1rem; }
+.plan-tone-value { min-width: 16px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.plan-add-color { display: inline-flex; align-items: center; gap: 4px; padding: 8px 4px; text-decoration: none; justify-self: start; }
+.plan-add { display: flex; }
+
+/* Bandeau du bas : prévu / total. */
+.plan-totalbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--card-2); box-shadow: 0 -2px 8px rgba(0,0,0,.12);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.plan-totalbar > * { width: 100%; max-width: 728px; margin: 0 auto; }
+.plan-totalbar-text { display: flex; align-items: center; gap: 4px; font-weight: 600; }
+.plan-over .plan-totalbar-text .icon { color: var(--danger); }
+.plan-progress { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.plan-progress-fill { height: 100%; border-radius: 4px; background: var(--accent); }
+.plan-over .plan-progress-fill { background: var(--danger); }

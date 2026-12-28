@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Tests Encave</title></head>
+<body>
+<pre id="out">running</pre>
+<script type="module">
+  import { run } from './harness.js';
+  // Chaque fichier de test s'enregistre via test(...). Ajouter les nouveaux ici.
+  const files = [
+    './core.test.js',
+    './stats.test.js',
+    './history.test.js',
+    './plan.test.js',
+    './salon.test.js',
+    './apogee.test.js',
+    './filling.test.js',
+  ];
+  const out = document.getElementById('out');
+  const missing = [];
+  for (const f of files) {
+    try { await import(f); } catch (e) {
+      if (String(e).includes('Failed to fetch')) missing.push(f); else { out.textContent = `RESULT FAIL import ${f} : ${e}`; throw e; }
+    }
+  }
+  await run(out);
+  if (missing.length) out.textContent += `\n(absents : ${missing.join(', ')})`;
+</script>
+</body>
+</html>

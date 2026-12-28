@@ -1,0 +1,56 @@
+/* Styles propres aux features stats et historique. */
+
+/* --- Statistiques -------------------------------------------------------- */
+.stats-selection { padding: 12px 16px 0; }
+.stats-selection .card { margin: 0; }
+.stats-plan-btn { white-space: nowrap; }
+@media (max-width: 380px) { .stats-plan-btn span { display: none; } }
+
+.stats-section-head h2 { margin: 0; }
+.stats-section > .list { margin: 0 -4px; }
+
+.stats-tab { display: flex; flex-direction: column; gap: 12px; }
+.stat-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat-tile { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 8px; text-align: center; }
+.stat-tile-value { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat-tile-label { font-size: .8rem; color: var(--muted); }
+.stat-tile-em { background: var(--accent-soft); }
+.stat-tile-em .stat-tile-value, .stat-tile-em .stat-tile-label { color: var(--accent); }
+
+.cellar-meter { padding: 6px 0; display: flex; flex-direction: column; gap: 4px; }
+.cellar-meter-head { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+.cellar-meter .segbar { border-radius: 4px; background: var(--card); }
+
+.balance-table td:first-child { max-width: 0; width: 100%; }
+.balance-region { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.balance-table td.num, .balance-table th.num { width: 48px; }
+
+.flow-head { display: flex; align-items: center; gap: 8px; }
+.flow-title { flex: 1; font-weight: 600; font-size: 1rem; }
+.flow-qty { font-size: 1rem; font-weight: 600; color: var(--text); }
+
+.seg-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; flex: none; }
+.seg-btn { display: grid; place-items: center; width: 44px; height: 36px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.seg-btn + .seg-btn { border-left: 1px solid var(--line); }
+.seg-btn-on { background: var(--accent-soft); color: var(--accent); }
+
+.legend-sub { display: block; color: var(--muted); font-size: .8rem; }
+.donut-hint { text-align: center; margin: 4px 0; }
+
+/* --- Historique ---------------------------------------------------------- */
+.history-list { padding-bottom: 80px; }
+.snapshot-tile .tile-lead { color: var(--muted); }
+.snapshot-info { display: flex; gap: 6px; align-items: flex-start; }
+.snapshot-info .icon { margin-top: 1px; }
+
+.compare-pickers { display: flex; flex-direction: column; gap: 8px; }
+.delta-line { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-variant-numeric: tabular-nums; }
+.delta-label { flex: 1; min-width: 0; }
+.delta-label > div:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.delta-values { white-space: nowrap; }
+.delta-sign { width: 48px; text-align: right; flex: none; }
+.delta-sign-on { font-weight: 600; }
+
+.salon-snapshots-title { display: flex; align-items: center; gap: 8px; }
+.salon-snapshots .list { margin-top: 4px; }
+.salon-snapshots-compare { margin-top: 10px; }

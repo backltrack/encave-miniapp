@@ -1,0 +1,80 @@
+/* Styles propres à la feature salon (carnet de salon : saisie debout, gros boutons). */
+
+.salon-page .empty p { white-space: pre-line; }
+.salon-tab { display: flex; flex-direction: column; gap: 12px; }
+.salon-heading { font-size: 1.05rem; margin-top: 4px; }
+.salon-notes { white-space: pre-line; }
+.salon-warn { color: var(--danger); }
+.salon-fav { display: inline-flex; align-items: center; color: var(--accent); font-weight: 600; }
+
+/* Suivi par région */
+.salon-alert { display: flex; align-items: center; gap: 6px; }
+.salon-meter { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; }
+.salon-meter + .salon-meter { border-top: 1px solid var(--line); padding-top: 10px; }
+.salon-meter-head { display: flex; align-items: flex-end; gap: 6px; }
+.salon-meter-title { flex: 1; min-width: 0; }
+.salon-meter-region { font-weight: 600; }
+.salon-meter-sub, .salon-meter-status { font-size: .8rem; color: var(--muted); }
+.salon-meter-value { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.salon-tones { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: .8rem; }
+.salon-tone { display: inline-flex; align-items: center; gap: 4px; }
+.salon-tone .swatch { width: 10px; height: 10px; }
+
+/* Producteurs */
+.salon-toolbar { display: flex; flex-direction: column; gap: 8px; }
+.salon-segmented .chip { flex: 1; justify-content: center; min-height: 40px; }
+.salon-segmented .chips { flex-wrap: nowrap; }
+.salon-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.salon-group { font-size: .9rem; color: var(--accent); padding: 12px 16px 2px; }
+.salon-producers .tile-sub { white-space: normal; }
+.salon-thumb { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; background: var(--card-2); color: var(--muted); }
+.salon-check-list { display: flex; flex-direction: column; }
+.salon-check-row { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line); }
+.salon-check-row input { width: 22px; height: 22px; }
+.salon-check-label { flex: 1; }
+.salon-check-count { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Fiche producteur */
+.salon-tags { display: flex; flex-direction: column; gap: 4px; }
+.salon-tag { cursor: default; }
+.salon-culture { background: var(--accent-soft); border-color: transparent; }
+.salon-wine { flex-direction: row; align-items: center; gap: 12px; width: 100%; text-align: left; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.salon-wine:active { background: var(--card-2); }
+.salon-wine-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.salon-wine-title { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.salon-wine-title > span:first-child { flex: 1; min-width: 0; }
+.salon-wine-sub { font-size: .85rem; color: var(--muted); }
+.salon-wine-stars { display: flex; color: var(--accent); }
+.salon-wine-qty { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Fiche vin : gros boutons */
+.salon-form { display: flex; flex-direction: column; gap: 12px; }
+.salon-chip-big { min-height: 42px; padding: 0 14px; font-size: .95rem; }
+.salon-qty { display: flex; align-items: center; gap: 8px; }
+.salon-qty-label { flex: 1; font-size: 1rem; }
+.salon-qty-value { min-width: 40px; text-align: center; font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.salon-round-btn { width: 52px; height: 52px; border-radius: 26px; border: 1px solid var(--line); background: var(--card); color: var(--accent); font-size: 1.6rem; font-weight: 700; cursor: pointer; }
+.salon-round-btn:disabled { opacity: .4; cursor: default; }
+.salon-round-btn:active { background: var(--accent-soft); }
+.salon-rating { display: flex; align-items: center; gap: 4px; }
+.salon-stars .star { min-width: 46px; height: 46px; }
+.salon-heart { display: inline-grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 26px; background: none; color: var(--accent); cursor: pointer; }
+.salon-heart-on { background: var(--accent-soft); }
+
+/* Achats */
+.salon-progress { height: 8px; border-radius: 4px; background: var(--card-2); overflow: hidden; }
+.salon-progress-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+.salon-all-done { text-align: center; font-size: 1.05rem; font-weight: 600; padding: 16px; }
+.salon-stand { padding: 0; gap: 0; overflow: hidden; }
+.salon-stand-done { background: var(--card-2); }
+.salon-stand-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 12px 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.salon-stand-badge { min-width: 56px; padding: 6px 8px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 1.05rem; text-align: center; }
+.salon-stand-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.salon-stand-name { font-weight: 600; }
+.salon-stand-sub { font-size: .8rem; color: var(--muted); }
+.salon-stand-ok { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-size: .85rem; font-weight: 600; }
+.salon-wine-line { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 12px; border-top: 1px solid var(--line); cursor: pointer; }
+.salon-wine-line input { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }
+.salon-wine-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.salon-wine-done .salon-wine-name, .salon-wine-done .salon-wine-sub, .salon-wine-done .salon-wine-qty { text-decoration: line-through; color: var(--muted); }
+.salon-stand .salon-wine-line:last-child { padding-bottom: 10px; }
